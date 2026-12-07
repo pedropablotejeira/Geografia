@@ -6,7 +6,7 @@
   <title>Portafolio de Geografía e Historia de Panamá</title>
   <style>
     /* =========================================================
-       1. VARIABLES CSS (TEMA CLARO / DEFAULT)
+       1. VARIABLES CSS (TEMA CLARO)
        ========================================================= */
     :root {
       /* Paleta Histórico-Geográfica (Modo Claro) */
@@ -29,7 +29,7 @@
     }
 
     /* =========================================================
-       2. TEMA OSCURO (DARK MODE)
+       2. TEMA OSCURO (DARK MODE / DEFAULT)
        Sobrescribimos las variables cuando <body> tiene la clase .dark-theme
        ========================================================= */
     body.dark-theme {
@@ -313,36 +313,36 @@
 
     /* NAVEGACIÓN INFERIOR (SIGUIENTE SEMANA / CONCLUSIONES) */
     .next-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  margin-bottom: 20px;
-}
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      margin-bottom: 20px;
+    }
 
-.btn-prev {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--card-bg);
-  color: var(--accent-gold-bright);
-  border: 1px solid var(--accent-gold);
-  padding: 12px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
-  font-family: inherit;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  transition: all 0.25s ease;
-}
+    .btn-prev {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      color: var(--accent-gold-bright);
+      border: 1px solid var(--accent-gold);
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.25s ease;
+    }
 
-.btn-prev:hover {
-  transform: translateY(-2px);
-  background: var(--border-ancient);
-  color: #ffffff;
-}
+    .btn-prev:hover {
+      transform: translateY(-2px);
+      background: var(--border-ancient);
+      color: #ffffff;
+    }
 
     .btn-next {
       display: inline-flex;
@@ -417,7 +417,8 @@
       object-fit: contain;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease-in-out;
+      transform: scale(0.985);
+      transition: opacity 0.55s ease-in-out, transform 0.65s ease-out;
       cursor: zoom-in;
     }
 
@@ -425,6 +426,7 @@
       opacity: 1;
       pointer-events: auto;
       z-index: 1;
+      transform: scale(1);
     }
 
     .carousel-btn {
@@ -577,14 +579,14 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body>
+<body class="dark-theme">
 
   <div class="container">
 
     <!-- BOTÓN APARTE PARA MODO CLARO / OSCURO -->
     <div class="theme-toggle-container">
       <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">
-        <span id="themeIcon">🌙</span> Modo Oscuro
+        <span id="themeIcon">☀️</span> Modo Claro
       </button>
     </div>
 
@@ -723,17 +725,17 @@
           <div class="carousel-container">
             <img src="images/semana01-1.jpg" alt="Geografía Física de Panamá" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Mapa+Posici%C3%B3n+Geogr%C3%A1fica'">
             <img src="images/semana01-2.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
-			<img src="images/semana01-3.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
-			<img src="images/semana01-4.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
-			<img src="images/semana01-5.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
+            <img src="images/semana01-3.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
+            <img src="images/semana01-4.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
+            <img src="images/semana01-5.jpg" alt="Relieve e Hidrografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Relieve+e+Hidrograf%C3%ADa'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3"></span>
-			  <span class="dot" onclick="setSlide(this, 4"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 4)"></span>
             </div>
           </div>
           <div class="card-content">
@@ -750,23 +752,22 @@
         <article class="card week-card modulo-2">
           <div class="carousel-container">
             <img src="images/semana02-1.jpg" alt="Localización de distritos" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Regiones+Arqueol%C3%B3gicas'">
-			<img src="images/semana02-2.jpeg" alt="Localización de distritos" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Regiones+Arqueol%C3%B3gicas'">
-			<img src="images/semana02-3.jpg" alt="Localización de distritos" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Regiones+Arqueol%C3%B3gicas'">
+            <img src="images/semana02-2.jpeg" alt="Localización de distritos" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Regiones+Arqueol%C3%B3gicas'">
+            <img src="images/semana02-3.jpg" alt="Localización de distritos" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Regiones+Arqueol%C3%B3gicas'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
-			  <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 1)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
             </div>
           </div>
           <div class="card-content">
             <span class="week-badge">Semana 02</span>
-            <h2>Localización de distritos </h2>
+            <h2>Localización de distritos</h2>
             <p>En esta segunda semana se nos asignó la actividad práctica de localizar e identificar sobre un mapa base suministrado por el profesor los distritos que conforman la República de Panamá, organizados según cada provincia y comarca, además de delimitar con precisión las fronteras del país.</p>
-
-			<p>Este ejercicio permitió afianzar el conocimiento de la división político-administrativa del territorio panameño, comprendiendo cómo se distribuyen los gobiernos locales y cómo la configuración geográfica de cada región influye en su administración, conectividad y desarrollo.</p>
-			<p>Asimismo, ubicar los límites internacionales —al norte con el mar Caribe, al sur con el océano Pacífico, al este con Colombia y al oeste con Costa Rica— ayudó a reforzar la noción de soberanía territorial y la importancia estratégica de la posición istmeña.</p>
+            <p>Este ejercicio permitió afianzar el conocimiento de la división político-administrativa del territorio panameño, comprendiendo cómo se distribuyen los gobiernos locales y cómo la configuración geográfica de cada región influye en su administración, conectividad y desarrollo.</p>
+            <p>Asimismo, ubicar los límites internacionales —al norte con el mar Caribe, al sur con el océano Pacífico, al este con Colombia y al oeste con Costa Rica— ayudó a reforzar la noción de soberanía territorial y la importancia estratégica de la posición istmeña.</p>
           </div>
         </article>
 
@@ -774,22 +775,22 @@
         <article class="card week-card modulo-3">
           <div class="carousel-container">
             <img src="images/semana03-1.jpg" alt="Origen geológico del Istmo de Panamá" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Fundaci%C3%B3n+Panam%C3%A1+La+Vieja'">
-            <img src="images/semana03-2.jpg" alt="principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
-			<img src="images/Semana03-3.jpg" alt="principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
-			<img src="images/Semana03-4.jpg" alt="principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
-			<img src="images/semana03-5.jpg" alt="principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
-			<img src="images/Semana03-6.jpg" alt="principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
-			<img src="images/semana03-7.jpg" alt="principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
+            <img src="images/semana03-2.jpg" alt="Principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
+            <img src="images/semana03-3.jpg" alt="Principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
+            <img src="images/semana03-4.jpg" alt="Principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
+            <img src="images/semana03-5.jpg" alt="Principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
+            <img src="images/semana03-6.jpg" alt="Principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
+            <img src="images/semana03-7.jpg" alt="Principios metodológicos de la Geografía" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Camino+Real+y+Cruces'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
-			  <span class="dot" onclick="setSlide(this, 4)"></span>
-			  <span class="dot" onclick="setSlide(this, 5)"></span>
-			  <span class="dot" onclick="setSlide(this, 6)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 4)"></span>
+              <span class="dot" onclick="setSlide(this, 5)"></span>
+              <span class="dot" onclick="setSlide(this, 6)"></span>
             </div>
           </div>
           <div class="card-content">
@@ -809,28 +810,28 @@
         <!-- Módulo 4 -->
         <article class="card week-card modulo-4">
           <div class="carousel-container">
-            <img src="images/semana04-2.jpg" alt="Localización de áreas protegidas de la Republica de Panamá" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Independencia+de+Espa%C3%B1a+1821'">
-            <img src="images/semana04-1.jpg" alt="Historia de la Geografáa como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
-			<img src="images/semana04-3.jpg" alt="Historia de la Geografáa como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
-			<img src="images/semana04-4.jpg" alt="Historia de la Geografáa como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
-			<img src="images/semana04-5.jpg" alt="Historia de la Geografáa como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
-			<img src="images/semana04-6.jpg" alt="Historia de la Geografáa como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
-			<img src="images/semana04-7.jpg" alt="Historia de la Geografáa como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
+            <img src="images/semana04-2.jpg" alt="Localización de áreas protegidas de la República de Panamá" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Independencia+de+Espa%C3%B1a+1821'">
+            <img src="images/semana04-1.jpg" alt="Historia de la Geografía como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
+            <img src="images/semana04-3.jpg" alt="Historia de la Geografía como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
+            <img src="images/semana04-4.jpg" alt="Historia de la Geografía como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
+            <img src="images/semana04-5.jpg" alt="Historia de la Geografía como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
+            <img src="images/semana04-6.jpg" alt="Historia de la Geografía como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
+            <img src="images/semana04-7.jpg" alt="Historia de la Geografía como ciencia" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Ferrocarril+Interoce%C3%A1nico'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
-			  <span class="dot" onclick="setSlide(this, 4)"></span>
-			  <span class="dot" onclick="setSlide(this, 5)"></span>
-			  <span class="dot" onclick="setSlide(this, 6)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 4)"></span>
+              <span class="dot" onclick="setSlide(this, 5)"></span>
+              <span class="dot" onclick="setSlide(this, 6)"></span>
             </div>
           </div>
           <div class="card-content">
             <span class="week-badge">Semana 04</span>
-            <h2>Localización de áreas protegidas de la Republica de Panamá y la Historia de la Geografáa como ciencia</h2>
+            <h2>Localización de áreas protegidas de la República de Panamá y la Historia de la Geografía como ciencia</h2>
             <p>Esta semana localizamos mediante mapa las Áreas Protegidas, administrado por el Ministerio de Ambiente. Incluye parques nacionales, reservas, refugios de vida silvestre y áreas marinas.</p>
             <h2>Historia de la geografía como ciencia</h2>
             <p><strong>Antigüedad (Grecia y Roma): </strong>surge la geografía descriptiva y matemática. Heródoto describe pueblos y lugares, Eratóstenes calcula la circunferencia de la Tierra, Estrabón escribe su Geografía y Ptolomeo crea un sistema de coordenadas y mapas.</p>
@@ -845,45 +846,45 @@
         <article class="card week-card modulo-5">
           <div class="carousel-container">
             <img src="images/semana05-1.jpg" alt="Separación de Panamá 1903" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Separaci%C3%B3n+de+1903'">
-            <img src="images/semana05-2.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C9poca+Republicana'">
-			<img src="images/semana05-3.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C9poca+Republicana'">
+            <img src="images/semana05-2.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C3%89poca+Republicana'">
+            <img src="images/semana05-3.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C3%89poca+Republicana'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
             </div>
           </div>
           <div class="card-content">
             <span class="week-badge">Semana 05</span>
-            <h2>PARCIAL DE GEOGRAFIA, INVESTIGATIVO</h2>
+            <h2>PARCIAL DE GEOGRAFÍA, INVESTIGATIVO</h2>
             <p>En esta semana se nos asignó el parcial investigativo de Geografía, una evaluación orientada a profundizar en los contenidos vistos hasta el momento mediante la búsqueda, síntesis y análisis crítico de información geográfica aplicada a Panamá.</p>
-			<p>El trabajo nos exigió conectar conceptos teóricos —como la posición geográfica, el relieve, la dinámica terrestre, la organización espacial y la conservación ambiental— con ejemplos reales del entorno nacional, estructurando evidencias claras y argumentadas.</p>
-			<p>Esta actividad fortaleció nuestra autonomía académica, el rigor en la consulta de fuentes confiables y la capacidad de interpretar cómo las variables geográficas inciden en la vida económica, social y ambiental del país.</p>
+            <p>El trabajo nos exigió conectar conceptos teóricos —como la posición geográfica, el relieve, la dinámica terrestre, la organización espacial y la conservación ambiental— con ejemplos reales del entorno nacional, estructurando evidencias claras y argumentadas.</p>
+            <p>Esta actividad fortaleció nuestra autonomía académica, el rigor en la consulta de fuentes confiables y la capacidad de interpretar cómo las variables geográficas inciden en la vida económica, social y ambiental del país.</p>
           </div>
         </article>
-		
-		<!-- Módulo 6 -->
+
+        <!-- Módulo 6 -->
         <article class="card week-card modulo-6">
           <div class="carousel-container">
             <img src="images/semana06-1.jpg" alt="Separación de Panamá 1903" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Separaci%C3%B3n+de+1903'">
-            <img src="images/semana06-2.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C9poca+Republicana'">
-			<img src="images/semana06-3.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C9poca+Republicana'">
+            <img src="images/semana06-2.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C3%89poca+Republicana'">
+            <img src="images/semana06-3.jpg" alt="Surgimiento de la República" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=%C3%89poca+Republicana'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
             </div>
           </div>
           <div class="card-content">
             <span class="week-badge">Semana 06</span>
             <h2>Charlas asignadas</h2>
             <p>Durante la sexta semana realizamos las charlas asignadas por el profesor, trabajando en parejas para investigar a fondo el tema correspondiente y exponerlo ante toda la clase de manera clara y organizada.</p>
-			<p>El trabajo colaborativo nos permitió distribuir responsabilidades, contrastar distintos puntos de vista y elaborar apoyos visuales que facilitaran la comprensión de los conceptos geográficos e históricos tratados.</p>
-			<p>Exponer frente al grupo también contribuyó a desarrollar nuestras habilidades de comunicación oral, síntesis de ideas y dominio del tema, enriqueciendo el aprendizaje colectivo a partir de las presentaciones de todos los compañeros.</p>
+            <p>El trabajo colaborativo nos permitió distribuir responsabilidades, contrastar distintos puntos de vista y elaborar apoyos visuales que facilitaran la comprensión de los conceptos geográficos e históricos tratados.</p>
+            <p>Exponer frente al grupo también contribuyó a desarrollar nuestras habilidades de comunicación oral, síntesis de ideas y dominio del tema, enriqueciendo el aprendizaje colectivo a partir de las presentaciones de todos los compañeros.</p>
           </div>
         </article>
 
@@ -892,48 +893,48 @@
           <div class="carousel-container">
             <img src="images/semana07-1.jpg" alt="Gesta Soberana del 9 de Enero" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Luchas+Soberanas+y+Gesta+1964'">
             <img src="images/semana07-2.jpg" alt="Tratados Torrijos-Carter y Canal" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/semana07-3.jpg" alt="Tratados Torrijos-Carter y Canal" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/semana07-4.jpg" alt="Tratados Torrijos-Carter y Canal" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana07-3.jpg" alt="Tratados Torrijos-Carter y Canal" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana07-4.jpg" alt="Tratados Torrijos-Carter y Canal" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
             </div>
           </div>
           <div class="card-content">
             <span class="week-badge">Semana 07</span>
             <h2>Glosario #1</h2>
             <p>En esta semana el profesor nos asignó la investigación de un conjunto de términos geográficos clave para presentarlos mediante diapositivas, Canva o la herramienta digital de mayor comodidad para cada equipo, integrando definiciones precisas e imágenes ilustrativas para cada concepto.</p>
-			<p>Construir un glosario visual nos ayudó a apropiarnos del vocabulario técnico propio de la Geografía, evitando confusiones terminológicas y vinculando cada definición con ejemplos concretos del paisaje y del territorio.</p>
-			<p>Asimismo, el uso de recursos gráficos reforzó la retención de los conceptos y permitió presentar una compilación ordenada y didáctica que sirve como referencia de consulta a lo largo del curso.</p>
+            <p>Construir un glosario visual nos ayudó a apropiarnos del vocabulario técnico propio de la Geografía, evitando confusiones terminológicas y vinculando cada definición con ejemplos concretos del paisaje y del territorio.</p>
+            <p>Asimismo, el uso de recursos gráficos reforzó la retención de los conceptos y permitió presentar una compilación ordenada y didáctica que sirve como referencia de consulta a lo largo del curso.</p>
           </div>
         </article>
-		
+
         <!-- Módulo 8 -->
         <article class="card week-card modulo-8">
           <div class="carousel-container">
-            <img src="images/Semana08-1.jpg" alt="Image07" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Luchas+Soberanas+y+Gesta+1964'">
-            <img src="images/Semana08-2.jpg" alt="Image07" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana08-3.jpg" alt="Image07" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana08-4.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana08-1.jpg" alt="Image07" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Luchas+Soberanas+y+Gesta+1964'">
+            <img src="images/semana08-2.jpg" alt="Image07" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana08-3.jpg" alt="Image07" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana08-4.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
             <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
             </div>
           </div>
           <div class="card-content">
             <span class="week-badge">Semana 08</span>
             <h2>Foro</h2>
             <p>Durante la semana 08 participamos en el foro a partir del visionado y la discusión grupal del documental Panamá, el país que unió al mundo, elaborando como aporte una infografía que sintetizara los aspectos más relevantes analizados.</p>
-			<p>El documental permitió reflexionar sobre la trascendencia histórica y geográfica del istmo como punto de encuentro, tránsito comercial y cultural, así como sobre los retos y oportunidades que implica mantener esa conectividad en el escenario global.</p>
-			<p>La discusión en grupo y el diseño de la infografía nos facilitaron transformar las ideas principales del audiovisual en un mensaje visual claro, resaltando el valor estratégico de Panamá y nuestra responsabilidad como ciudadanos frente a su proyección futura.</p>
+            <p>El documental permitió reflexionar sobre la trascendencia histórica y geográfica del istmo como punto de encuentro, tránsito comercial y cultural, así como sobre los retos y oportunidades que implica mantener esa conectividad en el escenario global.</p>
+            <p>La discusión en grupo y el diseño de la infografía nos facilitaron transformar las ideas principales del audiovisual en un mensaje visual claro, resaltando el valor estratégico de Panamá y nuestra responsabilidad como ciudadanos frente a su proyección futura.</p>
           </div>
         </article>
 
@@ -941,26 +942,26 @@
         <article class="card week-card modulo-9">
           <div class="carousel-container">
             <img src="images/semana09-1.jpg" alt="Semana 09" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Semana+08'">
-			<img src="images/Semana09-3.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana09-2.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana09-4.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana09-5.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+            <img src="images/semana09-3.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana09-2.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana09-4.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana09-5.jpg" alt="Image09" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
-			  <span class="dot" onclick="setSlide(this, 4)"></span>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 4)"></span>
+            </div>
           </div>
-		  </div>
           <div class="card-content">
             <span class="week-badge">Semana 09</span>
             <h2>Taller de Salud Mental</h2>
             <p>En esta semana asistimos a una charla y taller enfocado en la salud mental y el manejo del estrés, además de recibir la asignación de una investigación sobre el Dominio Territorial.</p>
-			<p>El taller sobre salud mental y manejo del estrés brindó herramientas prácticas para reconocer señales de sobrecarga académica y cotidiana, fomentar hábitos saludables y mantener el equilibrio emocional durante los periodos de mayor exigencia.</p>
-			<p>Paralelamente, la investigación sobre el Dominio Territorial nos permitió profundizar en los espacios que integran el Estado —territorio terrestre, aguas interiores, mar territorial, plataforma continental, espacio aéreo y subsuelo—, comprendiendo el alcance jurídico y geográfico de la soberanía panameña.</p>
+            <p>El taller sobre salud mental y manejo del estrés brindó herramientas prácticas para reconocer señales de sobrecarga académica y cotidiana, fomentar hábitos saludables y mantener el equilibrio emocional durante los periodos de mayor exigencia.</p>
+            <p>Paralelamente, la investigación sobre el Dominio Territorial nos permitió profundizar en los espacios que integran el Estado —territorio terrestre, aguas interiores, mar territorial, plataforma continental, espacio aéreo y subsuelo—, comprendiendo el alcance jurídico y geográfico de la soberanía panameña.</p>
           </div>
         </article>
 
@@ -968,24 +969,24 @@
         <article class="card week-card modulo-10">
           <div class="carousel-container">
             <img src="images/semana10-1.jpg" alt="Semana 10" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Semana+09'">
-			<img src="images/Semana10-2.jpeg" alt="Image 10" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana10-3.jpg" alt="Image 10" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana10-4.jpg" alt="Image 10" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-		    <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+            <img src="images/semana10-2.jpeg" alt="Image 10" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana10-3.jpg" alt="Image 10" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana10-4.jpg" alt="Image 10" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
             <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
-		</div>
-		  </div>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+            </div>
+          </div>
           <div class="card-content">
             <span class="week-badge">Semana 10</span>
-            <h2>Taller practico No 5. Sociedades pre hispánicas</h2>
+            <h2>Taller práctico No 5. Sociedades prehispánicas</h2>
             <p>Durante la décima semana desarrollamos el taller práctico número 5 centrado en las sociedades prehispánicas que habitaron el Istmo de Panamá antes de la llegada europea.</p>
-			<p>El taller nos permitió estudiar la organización social, las actividades económicas —como la agricultura, la caza, la pesca, la orfebrería y el intercambio comercial—, las creencias y las expresiones culturales de los pueblos originarios de las distintas regiones del istmo.</p>
-			<p>Analizar esta etapa evidenció que el territorio panameño albergaba comunidades diversas y dinámicas, cuya adaptación al entorno natural y legado cultural forman parte esencial de la raíz histórica de nuestra nación.</p>
+            <p>El taller nos permitió estudiar la organización social, las actividades económicas —como la agricultura, la caza, la pesca, la orfebrería y el intercambio comercial—, las creencias y las expresiones culturales de los pueblos originarios de las distintas regiones del istmo.</p>
+            <p>Analizar esta etapa evidenció que el territorio panameño albergaba comunidades diversas y dinámicas, cuya adaptación al entorno natural y legado cultural forman parte esencial de la raíz histórica de nuestra nación.</p>
           </div>
         </article>
 
@@ -993,24 +994,24 @@
         <article class="card week-card modulo-11">
           <div class="carousel-container">
             <img src="images/semana11-1.jpg" alt="Semana 11" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Semana+10'">
-			<img src="images/Semana11-2.jpg" alt="Image 11" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana11-3.jpg" alt="Image 11" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana11-4.jpg" alt="Image 11" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+            <img src="images/semana11-2.jpg" alt="Image 11" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana11-3.jpg" alt="Image 11" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana11-4.jpg" alt="Image 11" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
-          <div class="carousel-dots">
+            <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
-		</div>
-		</div>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+            </div>
+          </div>
           <div class="card-content">
             <span class="week-badge">Semana 11</span>
-            <h2>Ejercicio practico No 6, Época colonial</h2>
+            <h2>Ejercicio práctico No 6, Época colonial</h2>
             <p>En la semana 11 elaboramos el ejercicio práctico número 6 dedicado a la Época Colonial en el Istmo de Panamá, examinando los cambios profundos que trajo consigo el dominio español.</p>
-			<p>El ejercicio abordó aspectos clave como la conquista, la fundación de ciudades, el establecimiento de instituciones administrativas y comerciales, las rutas de tránsito —como el Camino Real y el Camino de Cruces—, las ferias de Portobelo y la conformación de una sociedad estratificada con aportes indígenas, europeos y afrodescendientes.</p>
-			<p>A través de esta actividad comprendimos cómo la función de tránsito del istmo adquirió proyección imperial y cómo las estructuras de aquel periodo dejaron huellas duraderas en la cultura, la población y la organización espacial de Panamá.</p>
+            <p>El ejercicio abordó aspectos clave como la conquista, la fundación de ciudades, el establecimiento de instituciones administrativas y comerciales, las rutas de tránsito —como el Camino Real y el Camino de Cruces—, las ferias de Portobelo y la conformación de una sociedad estratificada con aportes indígenas, europeos y afrodescendientes.</p>
+            <p>A través de esta actividad comprendimos cómo la función de tránsito del istmo adquirió proyección imperial y cómo las estructuras de aquel periodo dejaron huellas duraderas en la cultura, la población y la organización espacial de Panamá.</p>
           </div>
         </article>
 
@@ -1018,20 +1019,20 @@
         <article class="card week-card modulo-12">
           <div class="carousel-container">
             <img src="images/semana12-1.jpg" alt="Semana 12" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Semana+12'">
-			<img src="images/Semana12-2.jpg" alt="Image 12" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+            <img src="images/semana12-2.jpg" alt="Image 12" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
-          <div class="carousel-dots">
+            <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-	    </div>
-		</div>
+            </div>
+          </div>
           <div class="card-content">
             <span class="week-badge">Semana 12</span>
-            <h2>Ejercicio practico No 7, Época Departamental</h2>
+            <h2>Ejercicio práctico No 7, Época Departamental</h2>
             <p>Durante la semana 12 desarrollamos el ejercicio práctico número 7 enfocado en la Época Departamental, etapa iniciada tras la independencia de España en 1821 con la unión voluntaria del Istmo de Panamá a Colombia.</p>
-			<p>En este análisis revisamos los acontecimientos políticos, económicos y sociales que marcaron la relación con el gobierno central colombiano, los intentos autonomistas y federalistas —como la creación del Estado Federal de Panamá—, la construcción del Ferrocarril Transístmico y las tensiones generadas por el abandono y la centralización.</p>
-			<p>Estudiar la Época Departamental permitió entender las raíces históricas de la identidad panameña y los factores que, con el paso de las décadas, impulsaron el proyecto de constituirse en una república independiente y soberana.</p>
+            <p>En este análisis revisamos los acontecimientos políticos, económicos y sociales que marcaron la relación con el gobierno central colombiano, los intentos autonomistas y federalistas —como la creación del Estado Federal de Panamá—, la construcción del Ferrocarril Transístmico y las tensiones generadas por el abandono y la centralización.</p>
+            <p>Estudiar la Época Departamental permitió entender las raíces históricas de la identidad panameña y los factores que, con el paso de las décadas, impulsaron el proyecto de constituirse en una república independiente y soberana.</p>
           </div>
         </article>
 
@@ -1039,26 +1040,26 @@
         <article class="card week-card modulo-13">
           <div class="carousel-container">
             <img src="images/semana13-1.jpg" alt="Semana 13" class="carousel-img active" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/ffda66?text=Semana+12'">
-			<img src="images/Semana13-2.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana13-3.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana13-4.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<img src="images/Semana13-5.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
-			<button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+            <img src="images/semana13-2.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana13-3.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana13-4.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <img src="images/semana13-5.jpg" alt="Image 13" class="carousel-img" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x350/110d0a/e06034?text=Tratados+Torrijos-Carter'">
+            <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
             <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
-		  <div class="carousel-dots">
+            <div class="carousel-dots">
               <span class="dot active" onclick="setSlide(this, 0)"></span>
               <span class="dot" onclick="setSlide(this, 1)"></span>
-			  <span class="dot" onclick="setSlide(this, 2)"></span>
-			  <span class="dot" onclick="setSlide(this, 3)"></span>
-			  <span class="dot" onclick="setSlide(this, 4)"></span>
-	    </div>
-		</div>
+              <span class="dot" onclick="setSlide(this, 2)"></span>
+              <span class="dot" onclick="setSlide(this, 3)"></span>
+              <span class="dot" onclick="setSlide(this, 4)"></span>
+            </div>
+          </div>
           <div class="card-content">
             <span class="week-badge">Semana 13</span>
             <h2>Charlas de Historia de Panamá Época Republicana</h2>
             <p>Como proyecto final de la asignatura elaboramos y presentamos una exposición sobre la Época Republicana de Panamá, etapa en la que nuestro grupo seleccionó como ejes centrales la Invasión de 1989 y la posterior Transición a la Democracia.</p>
-			<p>En la presentación abordamos el contexto político y social previo a diciembre de 1989, el impacto humano, económico y urbano que significó la intervención militar en el país, así como los desafíos que enfrentó la sociedad panameña para reconstruir sus instituciones y recuperar el cauce democrático.</p>
-			<p>Asimismo, analizamos el significado de la transición democrática como un proceso de aprendizaje cívico, fortalecimiento del Estado de derecho y defensa de la soberanía y la memoria histórica, cerrando el curso con una mirada crítica sobre la construcción de la democracia panameña contemporánea.</p>
+            <p>En la presentación abordamos el contexto político y social previo a diciembre de 1989, el impacto humano, económico y urbano que significó la intervención militar en el país, así como los desafíos que enfrentó la sociedad panameña para reconstruir sus instituciones y recuperar el cauce democrático.</p>
+            <p>Asimismo, analizamos el significado de la transición democrática como un proceso de aprendizaje cívico, fortalecimiento del Estado de derecho y defensa de la soberanía y la memoria histórica, cerrando el curso con una mirada crítica sobre la construcción de la democracia panameña contemporánea.</p>
           </div>
         </article>
 
@@ -1070,8 +1071,8 @@
         <h2>Conclusiones</h2>
         <p>A lo largo de estas trece semanas, el estudio de la Geografía e Historia de Panamá nos ha permitido comprender cómo los procesos geológicos, tectónicos y ambientales —desde la dinámica de las placas y la formación del istmo hasta su posición estratégica entre océanos y continentes— moldearon el territorio panameño y condicionaron su papel histórico como espacio de conexión, encuentro e intercambio.</p>
         <p>El análisis de la división político-administrativa en provincias, comarcas y distritos, el estudio del dominio territorial y la localización de las áreas protegidas administradas por el Ministerio de Ambiente evidencian la estrecha relación entre ordenamiento espacial, soberanía y sostenibilidad. Proteger los ecosistemas y recursos naturales es indispensable para garantizar el bienestar presente y futuro de la población.</p>
-		<p>Recorrer las etapas de nuestra historia —desde las sociedades prehispánicas y la Época Colonial hasta la Época Departamental y la Época Republicana, incluyendo momentos decisivos como la Invasión de 1989 y la Transición a la Democracia— nos permite entender que la nación panameña es el resultado de procesos complejos, luchas por la soberanía y transformaciones sociales que siguen vigentes en el presente.</p>
-		<p>Las charlas, glosarios, foros, talleres prácticos, parciales investigativos y el proyecto final fortalecieron nuestra capacidad de investigar con rigor, sintetizar información, comunicarnos con claridad y colaborar en equipo. Este portafolio reúne no solo evidencias académicas, sino una visión más integral y consciente de nuestro país y de nuestro rol como ciudadanos.</p>
+        <p>Recorrer las etapas de nuestra historia —desde las sociedades prehispánicas y la Época Colonial hasta la Época Departamental y la Época Republicana, incluyendo momentos decisivos como la Invasión de 1989 y la Transición a la Democracia— nos permite entender que la nación panameña es el resultado de procesos complejos, luchas por la soberanía y transformaciones sociales que siguen vigentes en el presente.</p>
+        <p>Las charlas, glosarios, foros, talleres prácticos, parciales investigativos y el proyecto final fortalecieron nuestra capacidad de investigar con rigor, sintetizar información, comunicarnos con claridad y colaborar en equipo. Este portafolio reúne no solo evidencias académicas, sino una visión más integral y consciente de nuestro país y de nuestro rol como ciudadanos.</p>
       </section>
 
       <!-- BOTÓN INFERIOR ÚNICO: SOLO LA SEMANA QUE SIGUE O CONCLUSIONES AL FINAL DEL 13 -->
@@ -1106,52 +1107,48 @@
     }
 
     function renderNextButton(currentHash) {
-  const nextNav = document.getElementById('next-nav');
-  nextNav.innerHTML = '';
+      const nextNav = document.getElementById('next-nav');
+      nextNav.innerHTML = '';
 
-  // Si estamos en Conclusiones, solo mostramos el botón para volver a la Semana 13
-  if (currentHash === 'conclusiones') {
-    const prevBtn = document.createElement('button');
-    prevBtn.className = 'btn-prev';
-    prevBtn.textContent = `← Semana ${String(TOTAL_WEEKS).padStart(2, '0')}`;
-    prevBtn.onclick = () => goToRoute(`modulo-${TOTAL_WEEKS}`);
-    nextNav.appendChild(prevBtn);
-    return;
-  }
+      if (currentHash === 'conclusiones') {
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'btn-prev';
+        prevBtn.textContent = `← Semana ${String(TOTAL_WEEKS).padStart(2, '0')}`;
+        prevBtn.onclick = () => goToRoute(`modulo-${TOTAL_WEEKS}`);
+        nextNav.appendChild(prevBtn);
+        return;
+      }
 
-  const match = currentHash.match(/^modulo-(\d+)$/);
-  const currentWeek = match ? parseInt(match[1], 10) : 1;
+      const match = currentHash.match(/^modulo-(\d+)$/);
+      const currentWeek = match ? parseInt(match[1], 10) : 1;
 
-  // Botón para retroceder a la semana anterior (desde la Semana 02 en adelante)
-  if (currentWeek > 1) {
-    const prevWeek = currentWeek - 1;
-    const prevLabel = String(prevWeek).padStart(2, '0');
-    const prevBtn = document.createElement('button');
-    prevBtn.className = 'btn-prev';
-    prevBtn.textContent = `← Semana ${prevLabel}`;
-    prevBtn.onclick = () => goToRoute(`modulo-${prevWeek}`);
-    nextNav.appendChild(prevBtn);
-  } else {
-    // Espaciador invisible para mantener el botón "Siguiente" a la derecha en la Semana 01
-    nextNav.appendChild(document.createElement('span'));
-  }
+      if (currentWeek > 1) {
+        const prevWeek = currentWeek - 1;
+        const prevLabel = String(prevWeek).padStart(2, '0');
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'btn-prev';
+        prevBtn.textContent = `← Semana ${prevLabel}`;
+        prevBtn.onclick = () => goToRoute(`modulo-${prevWeek}`);
+        nextNav.appendChild(prevBtn);
+      } else {
+        nextNav.appendChild(document.createElement('span'));
+      }
 
-  // Botón hacia adelante: siguiente semana o Conclusiones al final de la 13
-  const nextBtn = document.createElement('button');
-  if (currentWeek < TOTAL_WEEKS) {
-    const nextWeek = currentWeek + 1;
-    const nextLabel = String(nextWeek).padStart(2, '0');
-    nextBtn.className = 'btn-next';
-    nextBtn.textContent = `Semana ${nextLabel} →`;
-    nextBtn.onclick = () => goToRoute(`modulo-${nextWeek}`);
-  } else {
-    nextBtn.className = 'btn-next btn-conclusions';
-    nextBtn.textContent = 'Conclusiones →';
-    nextBtn.onclick = () => goToRoute('conclusiones');
-  }
+      const nextBtn = document.createElement('button');
+      if (currentWeek < TOTAL_WEEKS) {
+        const nextWeek = currentWeek + 1;
+        const nextLabel = String(nextWeek).padStart(2, '0');
+        nextBtn.className = 'btn-next';
+        nextBtn.textContent = `Semana ${nextLabel} →`;
+        nextBtn.onclick = () => goToRoute(`modulo-${nextWeek}`);
+      } else {
+        nextBtn.className = 'btn-next btn-conclusions';
+        nextBtn.textContent = 'Conclusiones →';
+        nextBtn.onclick = () => goToRoute('conclusiones');
+      }
 
-  nextNav.appendChild(nextBtn);
-}
+      nextNav.appendChild(nextBtn);
+    }
 
     function handleRouting() {
       const hash = window.location.hash.replace('#', '');
@@ -1195,46 +1192,52 @@
     window.addEventListener('DOMContentLoaded', handleRouting);
 
     /* =========================================================
-       2. MODO CLARO / OSCURO (TOGGLE THEME)
+       2. MODO CLARO / OSCURO (TOGGLE THEME - DARK DEFAULT)
        ========================================================= */
-    function toggleTheme() {
-      const body = document.body;
+    function updateThemeButton(isDark) {
       const themeBtn = document.getElementById('themeBtn');
       const themeIcon = document.getElementById('themeIcon');
-
-      body.classList.toggle('dark-theme');
-      const isDark = body.classList.contains('dark-theme');
-
-      if (isDark) {
-        themeBtn.childNodes[1].textContent = " Modo Claro";
-        themeIcon.textContent = "☀️";
-        localStorage.setItem('portfolio-theme', 'dark');
-      } else {
-        themeBtn.childNodes[1].textContent = " Modo Oscuro";
-        themeIcon.textContent = "🌙";
-        localStorage.setItem('portfolio-theme', 'light');
+      if (themeBtn && themeIcon) {
+        if (isDark) {
+          themeBtn.childNodes[1].textContent = " Modo Claro";
+          themeIcon.textContent = "☀️";
+        } else {
+          themeBtn.childNodes[1].textContent = " Modo Oscuro";
+          themeIcon.textContent = "🌙";
+        }
       }
     }
 
-    // Cargar preferencia guardada en el navegador
-    (function loadSavedTheme() {
+    function toggleTheme() {
+      const body = document.body;
+      body.classList.toggle('dark-theme');
+      const isDark = body.classList.contains('dark-theme');
+
+      updateThemeButton(isDark);
+      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    }
+
+    (function loadDefaultTheme() {
       const savedTheme = localStorage.getItem('portfolio-theme');
-      if (savedTheme === 'dark') {
+      const shouldBeDark = savedTheme ? savedTheme === 'dark' : true;
+
+      if (shouldBeDark) {
         document.body.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          const themeBtn = document.getElementById('themeBtn');
-          const themeIcon = document.getElementById('themeIcon');
-          if (themeBtn && themeIcon) {
-            themeBtn.childNodes[1].textContent = " Modo Claro";
-            themeIcon.textContent = "☀️";
-          }
-        });
+      } else {
+        document.body.classList.remove('dark-theme');
       }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        updateThemeButton(shouldBeDark);
+      });
     })();
 
     /* =========================================================
-       3. CARRUSEL DE IMÁGENES
+       3. CARRUSEL DE IMÁGENES (CON MOVIMIENTO AUTOMÁTICO)
        ========================================================= */
+    const AUTOPLAY_MS = 4000;
+    const carouselTimers = new WeakMap();
+
     function showSlide(container, index) {
       const images = container.querySelectorAll('.carousel-img');
       const dots = container.querySelectorAll('.dot');
@@ -1255,22 +1258,65 @@
       }
     }
 
-    function moveSlide(button, direction) {
-      const container = button.closest('.carousel-container');
+    function getCurrentSlideIndex(container) {
       const images = container.querySelectorAll('.carousel-img');
       let currentIndex = 0;
-
       images.forEach((img, i) => {
         if (img.classList.contains('active')) currentIndex = i;
       });
+      return currentIndex;
+    }
 
+    function stopAutoplay(container) {
+      const timer = carouselTimers.get(container);
+      if (timer) {
+        clearInterval(timer);
+        carouselTimers.delete(container);
+      }
+    }
+
+    function startAutoplay(container) {
+      stopAutoplay(container);
+      const images = container.querySelectorAll('.carousel-img');
+      if (images.length <= 1) return;
+
+      const timer = setInterval(() => {
+        const card = container.closest('.week-card');
+        if (card && card.classList.contains('hidden')) return;
+        const modal = document.getElementById('imgModal');
+        if (modal && modal.style.display === 'flex') return;
+
+        const nextIdx = getCurrentSlideIndex(container) + 1;
+        showSlide(container, nextIdx);
+      }, AUTOPLAY_MS);
+
+      carouselTimers.set(container, timer);
+    }
+
+    function resetAutoplay(container) {
+      startAutoplay(container);
+    }
+
+    function moveSlide(button, direction) {
+      const container = button.closest('.carousel-container');
+      const currentIndex = getCurrentSlideIndex(container);
       showSlide(container, currentIndex + direction);
+      resetAutoplay(container);
     }
 
     function setSlide(dot, index) {
       const container = dot.closest('.carousel-container');
       showSlide(container, index);
+      resetAutoplay(container);
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.carousel-container').forEach(container => {
+        startAutoplay(container);
+        container.addEventListener('mouseenter', () => stopAutoplay(container));
+        container.addEventListener('mouseleave', () => startAutoplay(container));
+      });
+    });
 
     /* =========================================================
        4. MODAL DE VISTA AMPLIADA
